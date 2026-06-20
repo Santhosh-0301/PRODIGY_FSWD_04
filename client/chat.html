@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFlow</title>
+  <meta name="description" content="ChatFlow — real-time messaging for teams and communities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+
+<div class="chat-app" id="chat-app">
+
+  <!-- ─── LEFT SIDEBAR ─────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" aria-label="Chat navigation">
+
+    <!-- Header -->
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="http://localhost:3000">
+        <div class="sidebar-logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <span class="sidebar-logo-name">ChatFlow</span>
+      </a>
+
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+        <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="hidden">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="sidebar-search">
+      <div class="search-wrap">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="search" class="input" id="user-search-input" placeholder="Find people…" autocomplete="off" />
+      </div>
+      <div id="user-search-results" class="hidden" style="position:absolute;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-md);width:228px;margin-top:4px;overflow:hidden;"></div>
+    </div>
+
+    <!-- Channels -->
+    <div class="sidebar-section">
+      <div class="section-label">
+        <span>Rooms</span>
+        <button class="section-add-btn" id="create-room-btn" title="Create room" aria-label="Create a new room">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+      <nav id="rooms-list" aria-label="Rooms"></nav>
+
+      <div class="section-label" style="margin-top:8px;">
+        <span>Direct Messages</span>
+      </div>
+      <nav id="dms-list" aria-label="Direct messages">
+        <div class="empty-list">Search people above to start a DM</div>
+      </nav>
+    </div>
+
+    <!-- Footer / User Profile -->
+    <div class="sidebar-footer">
+      <div class="avatar avatar-md" id="sidebar-my-avatar"></div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-username" id="sidebar-my-name">Loading…</div>
+        <div class="sidebar-user-status">● Online</div>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="logout-btn" title="Sign out">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CHAT AREA ──────────────────────────────── -->
+  <main class="chat-main" id="chat-main" aria-label="Chat area">
+
+    <!-- Welcome -->
+    <div class="welcome-screen" id="welcome-screen" style="display:flex;">
+      <div class="welcome-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+      </div>
+      <div class="welcome-title">Select a room to start chatting</div>
+      <div class="welcome-text">Pick a room from the sidebar or start a direct message with someone</div>
+    </div>
+
+    <!-- Active Chat -->
+    <div id="active-chat" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <button class="btn btn-ghost btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div id="chat-header-avatar-wrap">
+          <div class="avatar avatar-md" id="chat-header-avatar"></div>
+        </div>
+
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="chat-header-name">—</div>
+          <div class="chat-header-meta" id="chat-header-meta"></div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button class="btn btn-ghost btn-icon" id="toggle-members-btn" title="Toggle members panel" aria-label="Toggle members panel">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages-wrap" id="messages-wrap" role="log" aria-live="polite" aria-label="Messages">
+        <div class="messages-area" id="messages-area"></div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator hidden" id="typing-indicator" aria-live="polite">
+        <div class="typing-dots">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+        <span id="typing-text"></span>
+      </div>
+
+      <!-- File Preview -->
+      <div class="chat-input-area" style="padding-bottom:0;border-top:none;" id="file-preview-area" class="hidden"></div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-area">
+        <div class="chat-input-box">
+          <button class="chat-input-btn" id="attach-btn" title="Attach file" aria-label="Attach file">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+            </svg>
+          </button>
+          <input type="file" id="file-input" class="hidden" accept="image/*,.pdf,.txt,.zip" aria-label="Select file" />
+
+          <textarea
+            id="msg-input"
+            rows="1"
+            placeholder="Message #general"
+            autocomplete="off"
+            aria-label="Type a message"
+          ></textarea>
+
+          <button class="chat-input-btn" id="emoji-btn" title="Emoji" aria-label="Insert emoji">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </button>
+
+          <button class="send-btn" id="send-btn" disabled aria-label="Send message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll to bottom -->
+    <button class="scroll-to-bottom" id="scroll-to-bottom" aria-label="Scroll to latest messages">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+  </main>
+
+  <!-- ─── RIGHT PANEL (Members) ───────────────────────── -->
+  <aside class="right-panel" id="right-panel" aria-label="Room members">
+    <div class="right-panel-header">Members</div>
+    <div class="members-list" id="members-list"></div>
+  </aside>
+</div>
+
+<!-- ─── CREATE ROOM MODAL ──────────────────────────────── -->
+<div class="modal-backdrop" id="create-room-modal" role="dialog" aria-modal="true" aria-labelledby="create-room-title">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="create-room-title">Create a room</span>
+      <button class="btn btn-ghost btn-icon" id="close-room-modal" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <form class="modal-form" id="create-room-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="room-name-input">Room name</label>
+        <input type="text" id="room-name-input" class="input" placeholder="e.g. design-talk" maxlength="30" required />
+        <span class="form-error hidden" id="room-name-error"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="room-desc-input">Description <span style="color:var(--text3);font-weight:400;">(optional)</span></label>
+        <input type="text" id="room-desc-input" class="input" placeholder="What's this room about?" maxlength="100" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancel-room-modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="create-room-submit">Create room</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── IMAGE LIGHTBOX ─────────────────────────────────── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+  <img src="" alt="Full size image" id="lightbox-img" />
+</div>
+
+<!-- ─── EMOJI PICKER (simple) ─────────────────────────── -->
+<div id="emoji-picker" class="hidden" style="
+  position:fixed;z-index:500;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:10px;
+  display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:280px;
+  max-height:180px;overflow-y:auto;
+"></div>
+
+<div id="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+<script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

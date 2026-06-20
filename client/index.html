@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFlow — Sign In</title>
+  <meta name="description" content="Sign in to ChatFlow — real-time messaging for teams and communities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle auth-theme-btn" id="theme-toggle" title="Toggle theme">
+  <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+  </svg>
+  <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="hidden">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <span id="theme-label">Light</span>
+</button>
+
+<main class="auth-page" id="auth-page">
+  <!-- Ambient blobs -->
+  <div class="auth-blob auth-blob-1" aria-hidden="true"></div>
+  <div class="auth-blob auth-blob-2" aria-hidden="true"></div>
+  <div class="auth-blob auth-blob-3" aria-hidden="true"></div>
+
+  <div class="auth-card" role="main">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+      </div>
+      <span class="auth-logo-name">ChatFlow</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Sign in</button>
+      <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Create account</button>
+    </div>
+
+    <!-- Login Panel -->
+    <div id="panel-login" role="tabpanel">
+      <h1 class="auth-heading">Welcome back</h1>
+      <p class="auth-subheading">Sign in to your account to continue</p>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input type="email" id="login-email" class="input" placeholder="you@example.com" autocomplete="email" required />
+          <span class="form-error hidden" id="login-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="login-password" class="input" placeholder="Your password" autocomplete="current-password" required />
+            <button type="button" class="input-eye" id="toggle-login-pw" aria-label="Toggle password visibility">
+              <svg id="eye-login-show" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              <svg id="eye-login-hide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="hidden">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+              </svg>
+            </button>
+          </div>
+          <span class="form-error hidden" id="login-pw-error"></span>
+        </div>
+
+        <span class="form-error hidden" id="login-general-error"></span>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="login-btn">
+          <span>Sign in</span>
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account? <button class="btn-ghost" style="padding:0;font-size:0.8rem;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font);" id="switch-to-register">Create one</button>
+      </p>
+    </div>
+
+    <!-- Register Panel -->
+    <div id="panel-register" role="tabpanel" class="hidden">
+      <h1 class="auth-heading">Join ChatFlow</h1>
+      <p class="auth-subheading">Create a free account to get started</p>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username</label>
+          <input type="text" id="reg-username" class="input" placeholder="e.g. johndoe" autocomplete="username" maxlength="20" required />
+          <span class="form-error hidden" id="reg-username-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input type="email" id="reg-email" class="input" placeholder="you@example.com" autocomplete="email" required />
+          <span class="form-error hidden" id="reg-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="reg-password" class="input" placeholder="Min. 6 characters" autocomplete="new-password" required />
+            <button type="button" class="input-eye" id="toggle-reg-pw" aria-label="Toggle password visibility">
+              <svg id="eye-reg-show" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              <svg id="eye-reg-hide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="hidden">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+              </svg>
+            </button>
+          </div>
+          <span class="form-error hidden" id="reg-pw-error"></span>
+        </div>
+
+        <span class="form-error hidden" id="reg-general-error"></span>
+
+        <button type="submit" class="btn btn-primary auth-submit" id="register-btn">
+          <span>Create account</span>
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <button class="btn-ghost" style="padding:0;font-size:0.8rem;color:var(--accent);background:none;border:none;cursor:pointer;font-family:var(--font);" id="switch-to-login">Sign in</button>
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
